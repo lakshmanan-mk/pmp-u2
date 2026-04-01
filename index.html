@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMP Unit 2 — Question Vault</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#f5fdf8;color:#1a2e1e;font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* ── ANIMATED BLOBS ── */
+.blob-wrap{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.55}
+.b1{width:520px;height:520px;background:radial-gradient(circle,#a8f0c6,#5de8a0 60%,transparent);top:-170px;left:-170px;animation:fa 9s ease-in-out infinite}
+.b2{width:420px;height:420px;background:radial-gradient(circle,#b0f5e0,#38d9a9 60%,transparent);bottom:-120px;right:-120px;animation:fb 11s ease-in-out infinite}
+.b3{width:270px;height:270px;background:radial-gradient(circle,#d4f5c0,#82e896 60%,transparent);top:38%;right:6%;animation:fc 13s ease-in-out infinite}
+.b4{width:190px;height:190px;background:radial-gradient(circle,#c3f4d0,#52e0b4 60%,transparent);bottom:22%;left:4%;animation:fd 10s ease-in-out infinite}
+@keyframes fa{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(28px,18px) scale(1.06)}}
+@keyframes fb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-22px,-28px) scale(1.08)}}
+@keyframes fc{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(14px,22px) scale(0.94)}}
+@keyframes fd{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-10px,-14px) scale(1.05)}}
+
+/* ── PAGE ── */
+.page{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 2rem 5rem}
+
+/* ── NAV ── */
+.topnav{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 0;border-bottom:1px solid rgba(34,201,122,0.15)}
+.logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#0f1f13;display:flex;align-items:baseline;gap:4px}
+.logo em{font-style:normal;color:#22c97a;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-left:3px}
+.nav-links{display:flex;gap:1.8rem}
+.nl{font-size:14px;font-weight:500;color:#4a6650;text-decoration:none;transition:color .2s}
+.nl:hover,.nl.on{color:#22c97a}
+.clear-btn{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:#e05555;background:rgba(224,85,85,.06);border:1.5px solid rgba(224,85,85,.22);padding:7px 18px;border-radius:50px;cursor:pointer;transition:all .2s}
+.clear-btn:hover{background:rgba(224,85,85,.13);border-color:#e05555}
+
+/* ── HERO ── */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;padding:4rem 0 3rem}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(34,201,122,.1);border:1px solid rgba(34,201,122,.25);border-radius:50px;padding:5px 14px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1a9e5c;margin-bottom:1.3rem;animation:fadeD .6s both}
+.eyebrow::before{content:'';width:6px;height:6px;background:#22c97a;border-radius:50%;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.65)}}
+h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(2.2rem,4.2vw,3.4rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:#0f1f13;margin-bottom:1.1rem;animation:fadeD .6s .1s both}
+h1 .ac{color:#22c97a;position:relative;display:inline-block}
+h1 .ac::after{content:'';position:absolute;bottom:4px;left:0;right:0;height:3px;background:linear-gradient(90deg,#22c97a,#5de8a0);border-radius:2px}
+.hero-desc{font-size:15px;color:#4a6650;line-height:1.8;max-width:440px;margin-bottom:2rem;animation:fadeD .6s .2s both}
+.stat-row{display:flex;gap:10px;animation:fadeD .6s .3s both}
+.scard{background:#fff;border:1px solid rgba(34,201,122,.2);border-radius:16px;padding:.9rem 1.3rem;display:flex;flex-direction:column;gap:2px;box-shadow:0 4px 18px rgba(34,201,122,.07);transition:transform .2s,box-shadow .2s}
+.scard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(34,201,122,.14)}
+.snum{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.65rem;font-weight:800;color:#0f1f13;line-height:1}
+.slbl{font-size:10px;font-weight:600;color:#7aaa86;text-transform:uppercase;letter-spacing:.08em}
+
+/* hero card right */
+.hero-right{display:flex;justify-content:flex-end;animation:fadeL .7s .2s both}
+.hcard{background:#fff;border-radius:26px;padding:1.8rem;box-shadow:0 18px 56px rgba(34,180,100,.12);border:1px solid rgba(34,201,122,.15);width:300px;position:relative;overflow:hidden}
+.hcard::before{content:'';position:absolute;top:-36px;right:-36px;width:130px;height:130px;background:radial-gradient(circle,rgba(34,201,122,.16),transparent 70%);border-radius:50%}
+.hc-lbl{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#22c97a;margin-bottom:8px}
+.hc-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:#0f1f13;margin-bottom:12px;line-height:1.4}
+.hc-items{display:flex;flex-direction:column;gap:8px}
+.hc-item{display:flex;align-items:center;gap:9px;font-size:13px;color:#4a6650}
+.hc-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.d1{background:#22c97a}.d2{background:#5de8a0}.d3{background:#38d9a9}.d4{background:#82e896}
+.hc-bar-wrap{margin-top:1.1rem}
+.hc-bar-meta{font-size:11px;color:#7aaa86;margin-bottom:5px;display:flex;justify-content:space-between}
+.hc-bar-track{height:6px;background:#e8f7ef;border-radius:3px;overflow:hidden}
+.hc-bar-fill{height:100%;background:linear-gradient(90deg,#22c97a,#5de8a0);border-radius:3px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+
+@keyframes fadeD{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeL{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+
+/* ── PROGRESS ── */
+.prog-wrap{margin:0 0 2.5rem;padding:1rem 1.4rem;background:#fff;border:1px solid rgba(34,201,122,.2);border-radius:16px;display:flex;align-items:center;gap:1rem;box-shadow:0 4px 14px rgba(34,201,122,.06)}
+.prog-lbl{font-size:13px;font-weight:500;color:#7aaa86;white-space:nowrap}
+.prog-track{flex:1;height:6px;background:#e8f7ef;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#22c97a,#5de8a0);border-radius:3px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.prog-count{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;color:#22c97a;white-space:nowrap;min-width:40px;text-align:right}
+
+/* ── SECTION LABEL ── */
+.sec-lbl{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#7aaa86;margin-bottom:1.1rem;display:flex;align-items:center;gap:10px}
+.sec-lbl::after{content:'';flex:1;height:1px;background:rgba(34,201,122,.2)}
+
+/* ── GRID ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}
+
+/* ── CUBE ── */
+.cube{aspect-ratio:1;background:#fff;border:1.5px solid rgba(34,201,122,.2);border-radius:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;overflow:hidden;transition:all .28s cubic-bezier(.4,0,.2,1);box-shadow:0 4px 16px rgba(34,201,122,.06);animation:cubeIn .45s both}
+@keyframes cubeIn{from{opacity:0;transform:scale(.82) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.cube:nth-child(1){animation-delay:.03s}.cube:nth-child(2){animation-delay:.06s}.cube:nth-child(3){animation-delay:.09s}
+.cube:nth-child(4){animation-delay:.12s}.cube:nth-child(5){animation-delay:.15s}.cube:nth-child(6){animation-delay:.18s}
+.cube:nth-child(7){animation-delay:.21s}.cube:nth-child(8){animation-delay:.24s}.cube:nth-child(9){animation-delay:.27s}
+.cube:nth-child(10){animation-delay:.30s}.cube:nth-child(11){animation-delay:.33s}.cube:nth-child(12){animation-delay:.36s}
+.cube:nth-child(13){animation-delay:.39s}.cube:nth-child(14){animation-delay:.42s}.cube:nth-child(15){animation-delay:.45s}
+.cube:nth-child(16){animation-delay:.48s}.cube:nth-child(17){animation-delay:.51s}.cube:nth-child(18){animation-delay:.54s}
+.cube:nth-child(19){animation-delay:.57s}.cube:nth-child(20){animation-delay:.60s}
+
+.cube::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(34,201,122,.1),rgba(93,232,160,.04));opacity:0;transition:opacity .25s}
+.cube:hover{border-color:#22c97a;transform:translateY(-5px) scale(1.04);box-shadow:0 14px 36px rgba(34,201,122,.18)}
+.cube:hover::before{opacity:1}
+.cube:active{transform:translateY(-1px) scale(.99)}
+.cnum{font-family:'Plus Jakarta Sans',sans-serif;font-size:2rem;font-weight:800;color:#0f1f13;line-height:1;transition:color .2s}
+.clbl{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b0cfb8}
+
+.cube.opened{background:linear-gradient(135deg,#eafdf3,#f3fff7);border-color:#5de8a0}
+.cube.opened::before{opacity:1}
+.cube.opened .cnum{color:#1a9e5c}
+.cube.opened .clbl{color:#5de8a0}
+.cube.opened::after{content:'✓';position:absolute;top:9px;right:12px;font-size:11px;font-weight:700;color:#22c97a}
+.cube.opened:hover{border-color:#22c97a;box-shadow:0 14px 36px rgba(34,201,122,.22)}
+
+/* ── OVERLAY ── */
+.overlay{position:fixed;inset:0;background:rgba(10,25,14,.35);backdrop-filter:blur(10px);z-index:100;display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay.active{opacity:1;pointer-events:all}
+
+/* ── MODAL ── */
+.modal{background:#fff;border:1.5px solid rgba(34,201,122,.2);border-radius:28px;width:100%;max-width:620px;max-height:88vh;overflow-y:auto;padding:0;position:relative;transform:scale(.88) translateY(24px);transition:transform .38s cubic-bezier(.34,1.5,.64,1);scrollbar-width:thin;scrollbar-color:#c8efd4 transparent;box-shadow:0 40px 100px rgba(10,30,16,.2)}
+.modal::-webkit-scrollbar{width:4px}
+.modal::-webkit-scrollbar-thumb{background:#c8efd4;border-radius:2px}
+.overlay.active .modal{transform:scale(1) translateY(0)}
+.modal-band{height:6px;background:linear-gradient(90deg,#22c97a,#5de8a0,#38d9a9);border-radius:28px 28px 0 0}
+.modal-body{padding:1.8rem 2rem 2rem}
+.mheader{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.4rem}
+.mqnum{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#22c97a;margin-bottom:4px}
+.mtitle{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.15rem;font-weight:800;color:#0f1f13;line-height:1.3}
+.xbtn{width:34px;height:34px;border-radius:50%;background:#f0faf4;border:1.5px solid rgba(34,201,122,.25);color:#4a6650;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.xbtn:hover{background:#ffe8e8;border-color:#e05555;color:#e05555}
+
+.scen-block{background:linear-gradient(135deg,#f0fdf6,#f8fff9);border:1.5px solid rgba(34,201,122,.18);border-left:4px solid #22c97a;border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:1.2rem}
+.btag{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:7px}
+.btag.g{color:#22c97a}.btag.t{color:#38d9a9}.btag.o{color:#e8a838}
+.scen-text{font-size:14px;color:#2e4a34;line-height:1.75}
+
+.q-block{margin-bottom:1.4rem}
+.q-text{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;color:#0f1f13;line-height:1.55}
+
+.rev-btn{width:100%;padding:14px;background:linear-gradient(135deg,#22c97a,#38d9a9);border:none;border-radius:14px;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;letter-spacing:.04em;cursor:pointer;transition:all .25s;margin-bottom:1rem;box-shadow:0 6px 22px rgba(34,201,122,.3)}
+.rev-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(34,201,122,.42)}
+.rev-btn:active{transform:translateY(0)}
+
+.ans-block{background:linear-gradient(135deg,#e8fdf1,#f5fff9);border:1.5px solid rgba(34,201,122,.25);border-left:4px solid #38d9a9;border-radius:14px;padding:1.1rem 1.2rem;display:none;animation:popIn .4s cubic-bezier(.34,1.5,.64,1) both}
+@keyframes popIn{from{opacity:0;transform:scale(.95) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.ans-block.vis{display:block}
+.aconcept{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;color:#1a9e5c;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.aconcept::before{content:'';width:8px;height:8px;background:#22c97a;border-radius:50%;flex-shrink:0}
+.atext{font-size:13.5px;color:#2e4a34;line-height:1.75}
+
+/* ── FOOTER ── */
+.footer{margin-top:4rem;padding-top:1.4rem;border-top:1px solid rgba(34,201,122,.15);text-align:center;font-size:12px;color:#9abfa3;letter-spacing:.05em}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(14px);background:#fff;border:1px solid rgba(34,201,122,.3);border-radius:50px;padding:10px 22px;font-size:13px;font-weight:500;color:#1a9e5c;box-shadow:0 8px 26px rgba(34,201,122,.14);opacity:0;transition:all .3s;z-index:200;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:700px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .grid{grid-template-columns:repeat(4,1fr);gap:10px}
+  .modal-body{padding:1.2rem}
+  h1{font-size:2rem}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="blob-wrap">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+</div>
+
+<div class="page">
+
+  <nav class="topnav">
+    <div class="logo">PMP<em>Unit 2</em></div>
+    <div class="nav-links">
+      <a class="nl on" href="#">Home</a>
+      <a class="nl" href="#">Questions</a>
+      <a class="nl" href="#">Topics</a>
+    </div>
+    <button class="clear-btn" onclick="clearAll()">Clear Progress</button>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-left">
+      <div class="eyebrow">Project Management Professional</div>
+      <h1>Bringing PMP<br>Concepts to <span class="ac">Life</span></h1>
+      <p class="hero-desc">20 scenario-based questions covering core Unit 2 concepts. Click any card to open the question, then reveal the answer when you're ready.</p>
+      <div class="stat-row">
+        <div class="scard"><span class="snum">20</span><span class="slbl">Questions</span></div>
+        <div class="scard"><span class="snum" id="opened-count">0</span><span class="slbl">Opened</span></div>
+        <div class="scard"><span class="snum" id="pct-count">0%</span><span class="slbl">Complete</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hcard">
+        <div class="hc-lbl">Topics Covered</div>
+        <div class="hc-title">Unit 2 Core Concepts</div>
+        <div class="hc-items">
+          <div class="hc-item"><div class="hc-dot d1"></div>EEFs &amp; OPAs</div>
+          <div class="hc-item"><div class="hc-dot d2"></div>Governance &amp; Structure</div>
+          <div class="hc-item"><div class="hc-dot d3"></div>Regulations &amp; Technology</div>
+          <div class="hc-item"><div class="hc-dot d4"></div>Knowledge &amp; Systems</div>
+        </div>
+        <div class="hc-bar-wrap">
+          <div class="hc-bar-meta"><span>Your Progress</span><span id="hero-pct">0%</span></div>
+          <div class="hc-bar-track"><div class="hc-bar-fill" id="hero-bar" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prog-wrap">
+    <span class="prog-lbl">Progress</span>
+    <div class="prog-track"><div class="prog-fill" id="progress-fill" style="width:0%"></div></div>
+    <span class="prog-count" id="progress-text">0 / 20</span>
+  </div>
+
+  <div class="sec-lbl">Select a question</div>
+  <div class="grid" id="grid"></div>
+
+  <div class="footer">PMP Unit 2 — Question Vault &nbsp;·&nbsp; Practice makes perfect</div>
+</div>
+
+<!-- POPUP -->
+<div class="overlay" id="overlay" onclick="closeOnOverlay(event)">
+  <div class="modal" id="modal">
+    <div class="modal-band"></div>
+    <div class="modal-body">
+      <div class="mheader">
+        <div>
+          <div class="mqnum" id="modal-qnum"></div>
+          <div class="mtitle" id="modal-title"></div>
+        </div>
+        <button class="xbtn" onclick="closeModal()">✕</button>
+      </div>
+      <div class="scen-block">
+        <div class="btag g">Scenario</div>
+        <div class="scen-text" id="modal-scenario"></div>
+      </div>
+      <div class="q-block">
+        <div class="btag t">Question</div>
+        <div class="q-text" id="modal-question"></div>
+      </div>
+      <button class="rev-btn" id="reveal-btn" onclick="revealAnswer()">Reveal Answer →</button>
+      <div class="ans-block" id="answer-block">
+        <div class="btag o">Correct Answer</div>
+        <div class="aconcept" id="answer-concept"></div>
+        <div class="atext" id="answer-text"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const RAW = [
+  {
+    title:"Inflation Across Borders",
+    scenario:"Your company operates in multiple countries. Due to sudden inflation and currency fluctuations, the project budget becomes unstable and requires frequent revisions.",
+    question:"As a project manager, how should you treat this situation, and can you control it?",
+    concept:"EEFs – Overview (External)",
+    answer:"This is an external Enterprise Environmental Factor — it cannot be controlled by the project manager, only monitored and adapted to. Economic conditions come from outside the organization. You cannot change them; you can only adjust planning through cost buffers and risk strategies."
+  },
+  {
+    title:"Mandatory Software & Reporting",
+    scenario:"Your organization mandates the use of a specific project management software and reporting format across all projects.",
+    question:"Should you customize your approach or strictly follow this requirement?",
+    concept:"EEFs – Overview (Internal Constraint)",
+    answer:"You must follow it — this is an internal EEF constraint. EEF constraints such as tools, systems, and infrastructure are not flexible choices; they must be followed. They are imposed on the project, not chosen by it."
+  },
+  {
+    title:"The Blame Culture Problem",
+    scenario:"In your company, employees hesitate to report risks because management often blames individuals instead of fixing problems.",
+    question:"What is the root cause affecting project risk management?",
+    concept:"Internal EEFs – Organizational Culture",
+    answer:"Organizational culture is negatively impacting transparency. A blame culture discourages open communication, which leads to hidden risks going unaddressed. When people fear punishment for raising problems, issues escalate silently until they become critical failures."
+  },
+  {
+    title:"Too Many Approval Layers",
+    scenario:"Your project requires quick decisions, but approvals must go through multiple layers of management, causing delays.",
+    question:"What internal factor is primarily responsible, and how does it affect the project?",
+    concept:"Internal EEFs – Organizational Structure",
+    answer:"Organizational structure — specifically a hierarchical or functional structure — is causing slow decision-making. Rigid structures reduce agility and delay project execution. The more approval layers required, the slower the team can respond to change or risk."
+  },
+  {
+    title:"The New Data Privacy Law",
+    scenario:"Halfway through your project, a new data privacy law is introduced, requiring major changes to your system design.",
+    question:"What should be your first action as a project manager?",
+    concept:"External EEFs – Regulations",
+    answer:"Assess the impact and initiate formal change control. Regulations are external EEFs — you cannot ignore them. You must evaluate how the new law affects scope, cost, and timeline, then formally update the project plan through the change control process."
+  },
+  {
+    title:"The AI Shortcut Temptation",
+    scenario:"A new AI technology emerges that can reduce your project timeline by 30%, but your team lacks experience in it.",
+    question:"Should you adopt it immediately?",
+    concept:"External EEFs – Technology",
+    answer:"No — first evaluate feasibility, risks, and team capability. Technology is an external EEF, but adoption requires thorough risk analysis and readiness assessment, not blind implementation. The potential gain must be weighed against ramp-up time, failure risk, and training cost."
+  },
+  {
+    title:"Learning from Past Failures",
+    scenario:"Your previous project failed due to poor communication. You now review past lessons learned before planning the current project.",
+    question:"Why is this step important?",
+    concept:"Organizational Process Assets (OPAs)",
+    answer:"It helps avoid repeating past mistakes and improves planning accuracy. OPAs — including lessons learned — provide historical knowledge that directly increases project success rates. Skipping this review means starting from zero when valuable experience already exists."
+  },
+  {
+    title:"The Template That Doesn't Fit",
+    scenario:"Your organization provides a standard risk register template, but your project has unique risks not covered in it.",
+    question:"Can you modify the template?",
+    concept:"OPAs – Flexibility",
+    answer:"Yes — OPAs can be tailored to suit project needs. Unlike EEFs, which are constraints imposed on the project, OPAs are organizational assets that can be updated, customized, and improved. Adapting a template to fit your project is expected and encouraged."
+  },
+  {
+    title:"The Undocumented Change Request",
+    scenario:"Your organization has a strict change management process. A stakeholder asks for a quick change without documentation.",
+    question:"What should you do?",
+    concept:"OPAs – Processes & Procedures",
+    answer:"Follow the formal change process. Processes and procedures exist to maintain control, traceability, and accountability. Bypassing documentation — even for a 'quick' change — undermines governance and can lead to scope creep, disputes, and audit failures."
+  },
+  {
+    title:"The Urgent Procurement Skip",
+    scenario:"Your company policy requires three vendor quotes before procurement, but your project is urgent.",
+    question:"Can you skip this step?",
+    concept:"OPAs – Policies",
+    answer:"No — not unless formally approved as an exception through governance. Policies are mandatory unless overridden through proper channels. Skipping procurement policy without approval exposes the organization to financial, legal, and compliance risk."
+  },
+  {
+    title:"Estimating with Historical Data",
+    scenario:"You are estimating project cost and refer to historical data from similar past projects stored in the company system.",
+    question:"Why is this approach recommended?",
+    concept:"OPAs – Knowledge Repositories",
+    answer:"It improves estimation accuracy using real, proven data. Knowledge repositories provide reliable historical insights from completed projects. Estimates based on actual past performance are far more accurate than guesses, reducing cost overrun risk significantly."
+  },
+  {
+    title:"Building the Risk Database",
+    scenario:"Your team documents new risks discovered during execution into a centralized database.",
+    question:"What is the long-term benefit of this action?",
+    concept:"OPAs – Knowledge Repositories",
+    answer:"It helps future projects identify and respond to risks earlier. Knowledge repositories support continuous improvement — each project that contributes to them makes future risk planning faster and more accurate. This is how organizational maturity grows over time."
+  },
+  {
+    title:"The Real-Time Dashboard",
+    scenario:"Your company uses a centralized tool to track project progress, budgets, and team performance in real time.",
+    question:"How does this system help the project manager?",
+    concept:"Organizational Systems",
+    answer:"It improves visibility and enables faster, better-informed decision-making. Organizational systems provide integrated, up-to-date data across all dimensions of a project. Without this, managers rely on delayed or incomplete information, increasing the risk of missed issues."
+  },
+  {
+    title:"Disconnected Department Tools",
+    scenario:"Different departments use separate tools, and data is not synchronized, causing confusion and conflicting reports.",
+    question:"What is the main issue here?",
+    concept:"Organizational Systems – Integration Gap",
+    answer:"The lack of integrated organizational systems is the root problem. Disconnected systems reduce efficiency and create miscommunication between teams. Without a single source of truth, project managers spend time reconciling data instead of managing the project."
+  },
+  {
+    title:"The Multi-Gate Approval Process",
+    scenario:"Your project must pass multiple approval gates before moving to the next phase.",
+    question:"Why is this structure important?",
+    concept:"Organizational Governance Framework",
+    answer:"It ensures alignment with organizational strategy and maintains risk control at each stage. Governance frameworks provide structured oversight and accountability. Phase gates are not bureaucratic obstacles — they are checkpoints that protect the organization from investing further in flawed or misaligned projects."
+  },
+  {
+    title:"Outputs Without Strategy",
+    scenario:"A project is delivering outputs on time and on budget, but they do not align with company strategy, leading to its cancellation.",
+    question:"What was missing?",
+    concept:"Organizational Governance Framework – Strategic Alignment",
+    answer:"Proper governance alignment was missing. Governance ensures that projects not only deliver outputs but also support broader business goals. A project that produces results disconnected from strategy wastes resources — no matter how well it is executed."
+  },
+  {
+    title:"The Manager with No Power",
+    scenario:"In your company, functional managers control resources, and the project manager has very limited authority over team members and decisions.",
+    question:"What type of organizational structure is this?",
+    concept:"Organizational Structure – Functional",
+    answer:"This is a functional organization. In functional structures, departmental managers hold authority over resources and people. The project manager has low or no formal authority, making it difficult to direct the team, resolve conflicts, or control deliverables independently."
+  },
+  {
+    title:"Full Authority, Full Control",
+    scenario:"Your project manager has full authority over the budget, team assignments, and all key decisions with no dependency on department heads.",
+    question:"Which organizational structure does this represent?",
+    concept:"Organizational Structure – Projectized",
+    answer:"This is a projectized organization. In this structure, the project manager has maximum authority. Resources are fully dedicated to the project, and there are no competing functional loyalties. This enables fast decisions and clear accountability."
+  },
+  {
+    title:"Two Bosses, One Team",
+    scenario:"In a matrix organization, team members report to both their functional manager and the project manager, causing confusion about priorities.",
+    question:"What challenge arises from this structure?",
+    concept:"Impact of Organizational Structure – Matrix",
+    answer:"Dual authority conflict is the primary challenge. Matrix structures create complexity in reporting lines and resource allocation. Team members unsure of whose priorities to follow can experience stress, reduced productivity, and conflicting task assignments — all of which slow the project."
+  },
+  {
+    title:"Dedicated and Focused",
+    scenario:"In a projectized organization, all resources are fully dedicated to the project with no split responsibilities across departments.",
+    question:"What key advantage does this provide?",
+    concept:"Impact of Organizational Structure – Projectized Advantage",
+    answer:"It enables faster decision-making and better team focus. With no dependency on functional managers and no split loyalties, the team works cohesively toward one goal. Resources are fully available, which reduces delays caused by competing departmental priorities."
+  }
+];
+
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+const QS = shuffle(RAW);
+
+const KEY = 'pmp_light_v2';
+function getOpened(){const c=document.cookie.split('; ').find(r=>r.startsWith(KEY+'='));if(!c)return[];try{return JSON.parse(decodeURIComponent(c.split('=')[1]))}catch{return[]}}
+function saveOpened(a){const e=new Date();e.setFullYear(e.getFullYear()+1);document.cookie=`${KEY}=${encodeURIComponent(JSON.stringify(a))};expires=${e.toUTCString()};path=/`}
+function markOpened(i){const a=getOpened();if(!a.includes(i)){a.push(i);saveOpened(a)}}
+
+function updateStats(){
+  const n=getOpened().length,p=Math.round(n/20*100);
+  document.getElementById('opened-count').textContent=n;
+  document.getElementById('pct-count').textContent=p+'%';
+  document.getElementById('progress-fill').style.width=p+'%';
+  document.getElementById('progress-text').textContent=n+' / 20';
+  document.getElementById('hero-pct').textContent=p+'%';
+  document.getElementById('hero-bar').style.width=p+'%';
+}
+
+function buildGrid(){
+  const g=document.getElementById('grid'),op=getOpened();
+  g.innerHTML='';
+  QS.forEach((q,i)=>{
+    const d=document.createElement('div');
+    d.className='cube'+(op.includes(i)?' opened':'');
+    d.innerHTML=`<span class="cnum">${String(i+1).padStart(2,'0')}</span><span class="clbl">${op.includes(i)?'done':'question'}</span>`;
+    d.onclick=()=>openModal(i);
+    g.appendChild(d);
+  });
+  updateStats();
+}
+
+let cur=null;
+function openModal(i){
+  cur=i;const q=QS[i];
+  document.getElementById('modal-qnum').textContent=`Question ${String(i+1).padStart(2,'0')} of 20`;
+  document.getElementById('modal-title').textContent=q.title;
+  document.getElementById('modal-scenario').textContent=q.scenario;
+  document.getElementById('modal-question').textContent=q.question;
+  document.getElementById('answer-concept').textContent=q.concept;
+  document.getElementById('answer-text').textContent=q.answer;
+  document.getElementById('answer-block').classList.remove('vis');
+  document.getElementById('reveal-btn').style.display='block';
+  document.getElementById('overlay').classList.add('active');
+  document.body.style.overflow='hidden';
+  markOpened(i);buildGrid();
+}
+function closeModal(){document.getElementById('overlay').classList.remove('active');document.body.style.overflow='';cur=null}
+function closeOnOverlay(e){if(e.target===document.getElementById('overlay'))closeModal()}
+function revealAnswer(){document.getElementById('answer-block').classList.add('vis');document.getElementById('reveal-btn').style.display='none'}
+function clearAll(){document.cookie=`${KEY}=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/`;buildGrid();showToast('Progress cleared ✓')}
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+buildGrid();
+</script>
+</body>
+</html>
